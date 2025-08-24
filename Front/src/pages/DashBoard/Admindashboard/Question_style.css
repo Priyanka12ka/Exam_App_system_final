@@ -1,0 +1,13 @@
+.container {
+  background-color: skyblue; 
+  padding-top: 10px;
+  padding-bottom: 20px;
+  border-radius: 8px; 
+}
+.form-label {
+  font-weight: 600;
+}
+
+.form-select {
+  appearance: auto; /* ensures it looks like a real dropdown */
+}

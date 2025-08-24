@@ -1,0 +1,120 @@
+.student-login-wrapper {
+  padding: 60px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating background shapes like other pages */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(2px);
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.shape1 {
+  width: 180px;
+  height: 180px;
+  top: 10%;
+  left: 12%;
+}
+
+.shape2 {
+  width: 220px;
+  height: 220px;
+  bottom: 15%;
+  right: 18%;
+  animation-delay: 3s;
+}
+
+.shape3 {
+  width: 140px;
+  height: 140px;
+  top: 60%;
+  left: 5%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* login card remains centered as before */
+.student-login-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1s ease forwards;
+}
+
+.student-login-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #0077b6; /* sky blue heading */
+}
+
+.student-login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.student-login-card input:focus {
+  border-color: #0077b6;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 119, 182, 0.4);
+}
+
+.student-login-card button {
+  width: 100%;
+  padding: 12px;
+  background: #0077b6; /* same theme as other pages */
+  color: white;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.student-login-card button:hover {
+  background: #005f8c;
+}
+
+.student-login-card p {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.student-login-card p.success {
+  color: green;
+}
+
+.student-login-card p.error {
+  color: red;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

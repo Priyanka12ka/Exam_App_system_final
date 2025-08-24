@@ -1,0 +1,124 @@
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 50px 20px;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating decorative shapes */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(2px);
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.shape1 {
+  width: 150px;
+  height: 150px;
+  top: 10%;
+  left: 15%;
+}
+.shape2 {
+  width: 200px;
+  height: 200px;
+  bottom: 15%;
+  right: 18%;
+  animation-delay: 3s;
+}
+.shape3 {
+  width: 120px;
+  height: 120px;
+  top: 65%;
+  left: 8%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.contact-title {
+  text-align: center;
+  color: white;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.contact-card {
+  background: #fff;
+  padding: 30px;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.6s;
+  color: #333;
+}
+
+.contact-subtitle {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.contact-column {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  color: #333;
+}
+
+.contact-column h5 {
+  margin-bottom: 10px;
+  color: #0077b6;
+  font-weight: bold;
+}
+
+.contact-column p {
+  margin: 5px 0;
+  color: #333;
+}
+
+.contact-column strong {
+  font-weight: 600;
+}
+
+.contact-column ul {
+  padding: 0;
+  list-style: none;
+}
+
+.contact-column ul li {
+  margin-bottom: 8px;
+  color: #444;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
