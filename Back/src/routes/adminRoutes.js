@@ -64,12 +64,9 @@ EvaluateAnsRouter.post("/getquefromset/:set_id/:index",verifystudent, EvaluateSt
 EvaluateAnsRouter.post("/saveanswer",verifystudent, EvaluateStudAns.saveAnswer);
 EvaluateAnsRouter.get("/getallresult/:stud_id", verifystudent, EvaluateStudAns.getAllResultsForStudent);
 
-
 AssignQueToQueSet.post("/addquetoqueset",verifyadmin, AssignQuestionToQuestionSet.addQuestionToSet);
 AssignQueToQueSet.get("/getqueinset",verifyadmin ,AssignQuestionToQuestionSet.getQuestionsInSet);
 AssignQueToQueSet.delete("/deletequestionfromset", verifyadmin, AssignQuestionToQuestionSet.removeQuestionFromSet);
-
-
 
 AssignStudToSch.post("/assignschedule" ,verifyadmin, AssignSchTOStudcontroller.assignSchedule);
 AssignStudToSch.get("/getassignschedule" ,verifyadmin, AssignSchTOStudcontroller.getAllAssignments);

@@ -193,7 +193,7 @@ const Exam = () => {
         </button>
       </td>
       <td>
-        <button onClick={() => handleUpdate(exam)} className="btn btn-outline-warning">
+        <button onClick={() => handleEdit(exam)} className="btn btn-outline-warning">
           Update
         </button>
       </td>

@@ -19,6 +19,7 @@ export default function ExamPage() {
   const navigate = useNavigate();
 
   const schedule_id = state?.schedule_id || localStorage.getItem("exam_schedule_id");
+  const examTitle = state?.exam_name || "Your Exam";  
   const stud_id = getStudentIdFromToken(); 
   const durationMinutes = state?.durationMinutes || Number(localStorage.getItem("exam_durationMinutes")) || 30;
 
@@ -43,12 +44,8 @@ export default function ExamPage() {
         const res = await startExam(schedule_id, stud_id);
         const { result_id, setID } = res;
         setResultId(result_id);
-        console.log(result_id);
-        console.log(res);
         localStorage.setItem("lastResultId", res.result_id);
-
         setSetID(setID);
-
         await loadQuestion(setID, 0);
       } catch (err) {
         console.error("Error starting exam:", err);
@@ -118,15 +115,15 @@ export default function ExamPage() {
     await loadQuestion(setID, newIndex);
   }
 
-async function handleSubmitExam() {
-  const success = await saveCurrentAnswer();
-  if (!success) return;
-  setExamFinished(true);
-  setQuestion(null);
-  alert("Exam finished! Answers saved.");
-  
-  navigate(`/generate-result/${stud_id}/${schedule_id}`);
-}
+  async function handleSubmitExam() {
+    const success = await saveCurrentAnswer();
+    if (!success) return;
+    setExamFinished(true);
+    setQuestion(null);
+    alert("Exam finished! Answers saved.");
+    navigate(`/generate-result/${stud_id}/${schedule_id}`);
+  }
+
   function formatTime(seconds) {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
@@ -139,8 +136,9 @@ async function handleSubmitExam() {
 
   return (
     <div className="container mt-4">
+      {/* Exam Name + Timer */}
       <div className="d-flex justify-content-between align-items-center mb-3">
-        <h2>Exam</h2>
+        <h2 className="text-primary">{examTitle}</h2>
         <span className="badge bg-primary fs-5">{formatTime(timeLeft)}</span>
       </div>
 
@@ -148,6 +146,19 @@ async function handleSubmitExam() {
         <div className="text-center mt-4">Loading question...</div>
       ) : question && !examFinished ? (
         <>
+          {/* Show instructions only on first question */}
+          {index === 0 && (
+            <div className="alert alert-info">
+              <h5>Exam Instructions</h5>
+              <ul className="mb-0">
+                <li>Read each question carefully before answering.</li>
+                <li>You cannot skip questions — answer before moving on.</li>
+                <li>Time remaining is shown at the top right.</li>
+                <li>Click "Submit Exam" when you're done or time will auto-submit.</li>
+              </ul>
+            </div>
+          )}
+
           <div className="mb-2 text-center">
             {isLastQuestion && (
               <span className="badge bg-warning text-dark fs-6 p-2">
