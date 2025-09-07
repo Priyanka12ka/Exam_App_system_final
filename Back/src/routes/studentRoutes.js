@@ -11,7 +11,6 @@ const stud_scheduleRouter = express.Router();
 studentrouter.post("/register", studentController.registerStudent);
 studentrouter.post("/login", studentController.loginStudent);
 
-
 studentprofilerouter.get("/view", verifystudent, viewprofilecontroller.viewprofile);
 studentprofilerouter.put("/update", verifystudent, viewprofilecontroller.updatestudentprofile);
 

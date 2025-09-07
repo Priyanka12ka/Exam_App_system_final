@@ -58,7 +58,7 @@ export default function StudentResults() {
                 <h5 className="card-title text-primary mb-2">{r.exam_name}</h5>
                 <h6 className="card-subtitle mb-3 text-muted">{r.subject_name}</h6>
 
-                <div className="mb-2"><strong>Score:</strong> {r.correct_answers} / {r.total_marks}</div>
+                <div className="mb-2"><strong>Score:</strong> {r.correct_answers*2} / {r.total_marks}</div>
                 <div className="mb-2"><strong>Percentage:</strong> {r.percentage}%</div>
                 
                 <div className="mb-3">
